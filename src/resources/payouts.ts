@@ -1,4 +1,4 @@
-import type { HttpClient } from "../core/client.js";
+import { pathId, type HttpClient, type RequestOptions } from "../core/client.js";
 import type {
   Currency,
   ListResponse,
@@ -76,12 +76,12 @@ export class Payouts {
   constructor(private readonly client: HttpClient) {}
 
   async validateRecipient(
-    params: ValidatePayoutRecipientParams,
-  ): Promise<ValidatePayoutRecipientResponse> {
+    params: ValidatePayoutRecipientParams, options?: RequestOptions): Promise<ValidatePayoutRecipientResponse> {
     return this.client.request<ValidatePayoutRecipientResponse>({
       method: "POST",
+      options,
       path: "/payouts/validate",
-      body: params as unknown as Record<string, unknown>,
+      body: params,
     });
   }
 
@@ -89,22 +89,26 @@ export class Payouts {
     return this.client.request<ListResponse<Payout>>({
       method: "GET",
       path: "/payouts",
-      query: params as Record<string, string | number | undefined>,
+      query: params,
     });
   }
 
-  async create(params: CreatePayoutParams): Promise<Payout> {
+  async create(
+    params: CreatePayoutParams,
+    options?: RequestOptions,
+  ): Promise<Payout> {
     return this.client.request<Payout>({
       method: "POST",
+      options,
       path: "/payouts",
-      body: params as unknown as Record<string, unknown>,
+      body: params,
     });
   }
 
   async retrieve(id: string): Promise<Payout> {
     return this.client.request<Payout>({
       method: "GET",
-      path: `/payouts/${id}`,
+      path: `/payouts/${pathId(id)}`,
     });
   }
 }

@@ -1,4 +1,4 @@
-import type { HttpClient } from "../core/client.js";
+import { pathId, type HttpClient, type RequestOptions } from "../core/client.js";
 import type {
   Amount,
   Currency,
@@ -59,22 +59,26 @@ export class Refunds {
     return this.client.request<ListResponse<Refund>>({
       method: "GET",
       path: "/refunds",
-      query: params as Record<string, string | number | undefined>,
+      query: params,
     });
   }
 
-  async create(params: CreateRefundParams): Promise<Refund> {
+  async create(
+    params: CreateRefundParams,
+    options?: RequestOptions,
+  ): Promise<Refund> {
     return this.client.request<Refund>({
       method: "POST",
+      options,
       path: "/refunds",
-      body: params as unknown as Record<string, unknown>,
+      body: params,
     });
   }
 
   async retrieve(id: string): Promise<Refund> {
     return this.client.request<Refund>({
       method: "GET",
-      path: `/refunds/${id}`,
+      path: `/refunds/${pathId(id)}`,
     });
   }
 }

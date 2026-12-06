@@ -4,23 +4,21 @@ export type Source = "pos" | "web" | "mobile" | "ussd";
 
 export type ChargeStatus =
   | "requires_payment_method"
+  | "requires_confirmation"
   | "requires_authorization"
+  | "processing"
   | "pending"
   | "succeeded"
   | "failed"
   | "cancelled";
 
-export type RefundStatus =
-  | "pending"
-  | "processing"
-  | "succeeded"
-  | "failed"
-  | "cancelled";
+export type RefundStatus = "processing" | "succeeded" | "failed";
 
 export type CheckoutSessionStatus = "open" | "complete" | "expired";
 
 export type CheckoutSessionPaymentStatus =
   | "requires_payment_method"
+  | "requires_authorization"
   | "pending"
   | "succeeded"
   | "failed"
@@ -29,6 +27,8 @@ export type CheckoutSessionPaymentStatus =
 export type PayoutStatus = "pending" | "paid" | "failed";
 
 export type TransferStatus = "pending" | "succeeded" | "failed";
+
+export type ReversalStatus = "processing" | "succeeded" | "failed";
 
 export type CancellationReason =
   | "duplicate"
@@ -75,8 +75,11 @@ export interface ListResponse<T> {
   paging: Paging;
 }
 
+/**
+ * Cursor paging: `first` (with `after`) pages forward, `last` (with `before`) pages
+ * back, using the cursors from `paging`.
+ */
 export interface PaginationParams {
-  limit?: number;
   first?: number;
   after?: string;
   last?: number;
