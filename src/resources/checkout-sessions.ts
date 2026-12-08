@@ -1,4 +1,4 @@
-import type { HttpClient } from "../core/client.js";
+import { pathId, type HttpClient, type RequestOptions } from "../core/client.js";
 import type {
   CheckoutSessionPaymentStatus,
   CheckoutSessionStatus,
@@ -88,17 +88,17 @@ export class CheckoutSessions {
     return this.client.request<ListResponse<CheckoutSession>>({
       method: "GET",
       path: "/checkout/sessions",
-      query: params as Record<string, string | number | undefined>,
+      query: params,
     });
   }
 
   async create(
-    params: CreateCheckoutSessionParams,
-  ): Promise<CheckoutSession> {
+    params: CreateCheckoutSessionParams, options?: RequestOptions): Promise<CheckoutSession> {
     return this.client.request<CheckoutSession>({
       method: "POST",
+      options,
       path: "/checkout/sessions",
-      body: params as unknown as Record<string, unknown>,
+      body: params,
     });
   }
 
@@ -108,15 +108,16 @@ export class CheckoutSessions {
   ): Promise<CheckoutSession> {
     return this.client.request<CheckoutSession>({
       method: "GET",
-      path: `/checkout/sessions/${id}`,
-      query: params as Record<string, string | number | undefined>,
+      path: `/checkout/sessions/${pathId(id)}`,
+      query: params,
     });
   }
 
-  async expire(id: string): Promise<CheckoutSession> {
+  async expire(id: string, options?: RequestOptions): Promise<CheckoutSession> {
     return this.client.request<CheckoutSession>({
       method: "POST",
-      path: `/checkout/sessions/${id}/expire`,
+      options,
+      path: `/checkout/sessions/${pathId(id)}/expire`,
     });
   }
 }

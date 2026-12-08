@@ -1,4 +1,4 @@
-import type { HttpClient } from "../core/client.js";
+import { pathId, type HttpClient, type RequestOptions } from "../core/client.js";
 import type {
   Amount,
   Currency,
@@ -110,12 +110,12 @@ export class Transfers {
   constructor(private readonly client: HttpClient) {}
 
   async validateRecipient(
-    params: ValidateTransferRecipientParams,
-  ): Promise<ValidateTransferRecipientResponse> {
+    params: ValidateTransferRecipientParams, options?: RequestOptions): Promise<ValidateTransferRecipientResponse> {
     return this.client.request<ValidateTransferRecipientResponse>({
       method: "POST",
+      options,
       path: "/transfers/validate",
-      body: params as unknown as Record<string, unknown>,
+      body: params,
     });
   }
 
@@ -130,22 +130,26 @@ export class Transfers {
     return this.client.request<ListResponse<Transfer>>({
       method: "GET",
       path: "/transfers",
-      query: params as Record<string, string | number | undefined>,
+      query: params,
     });
   }
 
-  async create(params: CreateTransferParams): Promise<Transfer> {
+  async create(
+    params: CreateTransferParams,
+    options?: RequestOptions,
+  ): Promise<Transfer> {
     return this.client.request<Transfer>({
       method: "POST",
+      options,
       path: "/transfers",
-      body: params as unknown as Record<string, unknown>,
+      body: params,
     });
   }
 
   async retrieve(id: string): Promise<Transfer> {
     return this.client.request<Transfer>({
       method: "GET",
-      path: `/transfers/${id}`,
+      path: `/transfers/${pathId(id)}`,
     });
   }
 }

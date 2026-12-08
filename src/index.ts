@@ -1,6 +1,20 @@
 export { Payonify } from "./payonify.js";
-export { PayonifyError, AuthenticationError, NotFoundError, ValidationError, RateLimitError } from "./core/errors.js";
-export type { PayonifyClientConfig } from "./core/client.js";
+export {
+  PayonifyError,
+  InvalidRequestError,
+  ValidationError,
+  AuthenticationError,
+  PermissionError,
+  NotFoundError,
+  IdempotencyError,
+  RateLimitError,
+  ApiError,
+  ConnectionError,
+  TimeoutError,
+} from "./core/errors.js";
+export type { ApiErrorBody } from "./core/errors.js";
+export type { PayonifyClientConfig, RequestOptions } from "./core/client.js";
+export { VERSION } from "./version.js";
 
 export type {
   Currency,
@@ -11,6 +25,7 @@ export type {
   CheckoutSessionPaymentStatus,
   PayoutStatus,
   TransferStatus,
+  ReversalStatus,
   CancellationReason,
   SubmitType,
   PaymentMethodType,
@@ -71,3 +86,9 @@ export type {
   TransferBalance,
   TransferBalanceEntry,
 } from "./resources/transfers.js";
+
+export type {
+  Reversal,
+  CreateReversalParams,
+  ListReversalsParams,
+} from "./resources/reversals.js";

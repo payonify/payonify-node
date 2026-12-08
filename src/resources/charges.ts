@@ -1,4 +1,4 @@
-import type { HttpClient } from "../core/client.js";
+import { pathId, type HttpClient, type RequestOptions } from "../core/client.js";
 import type {
   Amount,
   ChargeStatus,
@@ -103,38 +103,52 @@ export class Charges {
     return this.client.request<ListResponse<Charge>>({
       method: "GET",
       path: "/charges",
-      query: params as Record<string, string | number | undefined>,
+      query: params,
     });
   }
 
-  async create(params: CreateChargeParams): Promise<Charge> {
+  async create(
+    params: CreateChargeParams,
+    options?: RequestOptions,
+  ): Promise<Charge> {
     return this.client.request<Charge>({
       method: "POST",
+      options,
       path: "/charges",
-      body: params as unknown as Record<string, unknown>,
+      body: params,
     });
   }
 
   async retrieve(id: string): Promise<Charge> {
     return this.client.request<Charge>({
       method: "GET",
-      path: `/charges/${id}`,
+      path: `/charges/${pathId(id)}`,
     });
   }
 
-  async confirm(id: string, params: ConfirmChargeParams): Promise<Charge> {
+  async confirm(
+    id: string,
+    params: ConfirmChargeParams,
+    options?: RequestOptions,
+  ): Promise<Charge> {
     return this.client.request<Charge>({
       method: "POST",
-      path: `/charges/${id}/confirm`,
-      body: params as unknown as Record<string, unknown>,
+      options,
+      path: `/charges/${pathId(id)}/confirm`,
+      body: params,
     });
   }
 
-  async cancel(id: string, params?: CancelChargeParams): Promise<Charge> {
+  async cancel(
+    id: string,
+    params?: CancelChargeParams,
+    options?: RequestOptions,
+  ): Promise<Charge> {
     return this.client.request<Charge>({
       method: "POST",
-      path: `/charges/${id}/cancel`,
-      body: params as unknown as Record<string, unknown> | undefined,
+      options,
+      path: `/charges/${pathId(id)}/cancel`,
+      body: params,
     });
   }
 }
