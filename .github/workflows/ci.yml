@@ -57,4 +57,5 @@ jobs:
           node-version: ${{ matrix.node }}
 
       - name: Import the built package
-        run: node --input-type=module -e "import { Payonify, VERSION } from './dist/index.js'; new Payonify({ publishableKey: 'pk_test_x', secretKey: 'sk_test_x' }); console.log('payonify', VERSION);"
+        run: |
+          node --input-type=module -e "import { Payonify, VERSION } from './dist/index.js'; new Payonify({ publishableKey: 'pk_test_x', secretKey: 'sk_test_x' }); console.log('payonify', VERSION);"
